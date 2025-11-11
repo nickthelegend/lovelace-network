@@ -1,7 +1,16 @@
 import Head from "next/head";
 import { CardanoWallet, MeshBadge } from "@meshsdk/react";
+import { BlockfrostProvider } from "@meshsdk/core";
 
 export default function Home() {
+
+  const provider = new BlockfrostProvider('preprodFzYIfO6BdUE1PvHWIiekgYE1ixMa9XF9');
+
+
+  function afterConnectedWallet() {
+    // do something
+  }
+
   return (
     <div className="bg-gray-900 w-full text-white text-center">
       <Head>
@@ -19,7 +28,11 @@ export default function Home() {
         </h1>
 
         <div className="mb-20">
-          <CardanoWallet />
+          <CardanoWallet    persist={true} web3Services={{
+    networkId: 0,
+    fetcher: provider,
+    submitter: provider,
+  }}/>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 content-center justify-around ">
