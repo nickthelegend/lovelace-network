@@ -1,12 +1,25 @@
 import Head from "next/head";
 import { CardanoWallet, MeshBadge } from "@meshsdk/react";
 import { BlockfrostProvider } from "@meshsdk/core";
+import { MeshTxBuilder } from "@meshsdk/core";
+import { EnableWeb3WalletOptions, Web3Wallet } from "@meshsdk/web3-sdk";
 
 export default function Home() {
 
   const provider = new BlockfrostProvider('preprodFzYIfO6BdUE1PvHWIiekgYE1ixMa9XF9');
 
+const _options: EnableWeb3WalletOptions = {
+  projectId: "15055c39-31c2-41d4-9c08-17efcd51e948",
+  networkId: 0, 
+  fetcher: provider,
+  submitter: provider,
+  };
+  // const wallet = await Web3Wallet.enable(_options);
+// const { cardano, bitcoin } = wallet;
 
+// const tx = new MeshTxBuilder({
+//   fetcher: provider,
+// });
   function afterConnectedWallet() {
     // do something
   }
@@ -31,7 +44,7 @@ export default function Home() {
           <CardanoWallet    persist={true} web3Services={{
     networkId: 0,
     fetcher: provider,
-    submitter: provider,
+    submitter: provider,projectId: "15055c39-31c2-41d4-9c08-17efcd51e948"
   }}/>
         </div>
 
